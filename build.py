@@ -23,9 +23,9 @@ def https_url(value):
     return parsed
 
 
-def qr(url, filename, scale, light="#ffffff"):
+def qr(url, filename, scale, light="#ffffff", dark="#111111"):
     segno.make(url, error="m", micro=False).save(
-        out / filename, scale=scale, border=4, dark="#111111", light=light
+        out / filename, scale=scale, border=4, dark=dark, light=light
     )
 
 
@@ -46,8 +46,8 @@ def build():
         label = escape(link["label"])
         address = escape(link.get("displayUrl", parsed.netloc + parsed.path.rstrip("/")))
         icon = brand_icons.get(link["icon"], escape(link["icon"]))
-        filename = f"qr/{identifier}-thumb-soft.svg"
-        qr(url, filename, 8, light=(255, 255, 255, 0.50))
+        filename = f"qr/{identifier}-thumb-inverted.svg"
+        qr(url, filename, 8, light=None, dark=(255, 255, 255, 0.70))
         full_filename = f"qr/{identifier}-full.svg"
         qr(url, full_filename, 8, light=(255, 255, 255, 0.86))
         cards.append(f"""<li class="card">
