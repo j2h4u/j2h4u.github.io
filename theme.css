@@ -24,14 +24,19 @@ body { min-height: 100vh; margin: 0; background: linear-gradient(135deg, var(--b
 main { container-type: inline-size; max-width: var(--page-width); margin: auto; padding: clamp(1rem, 6vw, 4rem) 1rem; }
 h1 { font-size: var(--title-size); letter-spacing: var(--title-tracking); line-height: 1.15; margin: 0.4em 0 0.65em; }
 .cards { display: grid; gap: var(--gap); list-style: none; padding: 0; }
-.card { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.destination { box-sizing: border-box; min-height: var(--card-row); display: flex; align-items: center; gap: var(--gap); margin-inline-end: calc(var(--qr-control) + var(--gap)); padding: 0.7rem var(--gap); color: var(--text); overflow-wrap: anywhere; text-decoration: none; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.destination { box-sizing: border-box; min-min-height: var(--card-row); display: flex; align-items: center; gap: var(--gap); padding: 0.7rem var(--gap); color: var(--text); overflow-wrap: anywhere; text-decoration: none; }
 .destination:hover strong { text-decoration: underline; }
 .icon { display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem; border-radius: calc(var(--radius) / 2); background: var(--badge); color: var(--accent); font-weight: 700; }
 small { display: block; color: var(--muted); }
 .icon svg { width: 1.25rem; height: 1.25rem; }
-summary { position: absolute; inset-block-start: 0; inset-inline-end: 0; display: block; width: var(--qr-control); aspect-ratio: 1; cursor: pointer; }
-summary img { display: block; width: 100%; height: 100%; }
+details { display: contents; }
+details::details-content { grid-column: 1 / -1; }
+details:not([open])::details-content { display: none; }
+summary { position: relative; display: block; align-self: stretch; width: auto; aspect-ratio: 1; min-width: var(--qr-control); min-height: var(--qr-control); cursor: pointer; overflow: hidden; }
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border); pointer-events: none; }
+summary img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 360px) { .destination { padding-block: 0.5rem; } }
 summary:focus-visible { outline-offset: -3px; }
 summary::-webkit-details-marker { display: none; }
 .qr-full { display: block; width: min(var(--qr-width), 85%); height: auto; margin: 0 auto 1rem; }
