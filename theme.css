@@ -44,3 +44,31 @@ summary:focus-visible { outline-offset: -3px; }
 summary::-webkit-details-marker { display: none; }
 .qr-full { display: block; width: min(var(--qr-width), 85%); height: auto; margin: 0 auto 1rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Keep the closed rows aligned even in a narrow panel. */
+.destination { height: var(--card-row); }
+.destination > span:last-child { min-width: 0; }
+.destination small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.destination strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.card:has(details[open]) {
+  display: block;
+  width: min(100%, var(--qr-width));
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.card:has(details[open]) .destination,
+details[open] summary img { display: none; }
+details[open] summary {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+details[open] .qr-full {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.card::after { z-index: 2; }
