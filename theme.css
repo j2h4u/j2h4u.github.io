@@ -73,6 +73,24 @@ details[open] .qr-full {
 }
 .card::after { z-index: 2; }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] summary img { filter: brightness(0); }
 @media (prefers-color-scheme: light) {
-  summary img { filter: brightness(0); }
+  :root:not([data-theme="dark"]) summary img { filter: brightness(0); }
+}
+main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+.name-toggle { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
+.theme-picker {
+  position: fixed;
+  z-index: 3;
+  inset-inline-start: 50%;
+  inset-block-end: calc(0.8rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
 }
