@@ -49,14 +49,14 @@ def build():
         filename = f"qr/{identifier}.svg"
         qr(url, filename, 8)
         full_filename = f"qr/{identifier}-full.svg"
-        qr(url, full_filename, 8, light=(255, 255, 255, 0.96))
+        qr(url, full_filename, 8, light=(255, 255, 255, 0.86))
         cards.append(f"""<li class="card">
   <a class="destination" href="{escape(url)}">
     <span class="icon" aria-hidden="true">{icon}</span>
     <span><strong>{label}</strong><small>{address}</small></span>
   </a>
   <details name="public-link-qr">
-    <summary aria-label="QR code for {label}"><img src="{filename}" alt="" width="30" height="30"></summary>
+    <summary aria-label="QR code for {label}"><img src="{filename}" alt="" width="33" height="33"></summary>
     <img class="qr-full" src="{full_filename}" alt="QR code for {label}">
   </details>
 </li>""")
