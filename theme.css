@@ -87,10 +87,27 @@ main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   inset-inline-start: 50%;
   inset-block-end: calc(0.8rem + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  padding: 0.55rem 0.8rem;
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
   border: 1px solid var(--border);
   border-radius: 2rem;
   background: var(--surface);
   color: var(--text);
   font: inherit;
 }
+
+.theme-picker button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-picker button:hover,
+.theme-picker button[aria-pressed="true"] { background: var(--badge); color: var(--accent); }
+.theme-picker svg { width: 20px; height: 20px; }
