@@ -4,11 +4,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{{title}}</title>
+<script>
+  try {
+    const theme = localStorage.getItem("link-hub-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>
 <link rel="stylesheet" href="theme.css">
 <main>
-  <h1>{{title}}</h1>
+  <h1><button class="name-toggle" type="button" lang="en">{{title}}</button></h1>
   <ul class="cards">
     {{cards}}
   </ul>
 </main>
+<select class="theme-picker" aria-label="Color theme">
+  <option value="system">System</option>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+</select>
+<script>
+  const picker = document.querySelector(".theme-picker");
+  picker.value = document.documentElement.dataset.theme || "system";
+  picker.addEventListener("change", () => {
+    if (picker.value === "system") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = picker.value;
+    try { localStorage.setItem("link-hub-theme", picker.value); } catch {}
+  });
+
+  const nameButton = document.querySelector(".name-toggle");
+  const englishName = nameButton.textContent;
+  nameButton.addEventListener("click", () => {
+    const russian = nameButton.lang === "en";
+    nameButton.lang = russian ? "ru" : "en";
+    nameButton.textContent = russian ? "Максим Бращенко" : englishName;
+  });
+</script>
 </html>
