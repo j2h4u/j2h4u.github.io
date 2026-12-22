@@ -2,9 +2,9 @@
   "title": "Maxim Brashenko",
   "siteUrl": "https://j2h4u.github.io/",
   "links": [
-    {"id":"presentations","label":"Presentations","url":"https://j2h4u.github.io/presentations/","icon":"▣"},
-    {"id":"telegram","label":"Vibecoding is so last year","url":"https://t.me/vlbecode","icon":"➤"},
+    {"id":"github","label":"GitHub","url":"https://github.com/j2h4u","icon":"github"},
     {"id":"linkedin","label":"LinkedIn","url":"https://www.linkedin.com/in/j2h4u/","icon":"in"},
-    {"id":"github","label":"GitHub","url":"https://github.com/j2h4u","icon":"⌘"}
+    {"id":"telegram","label":"Vibecoding is so last year","url":"https://t.me/vlbecode","icon":"telegram"},
+    {"id":"presentations","label":"Presentations","url":"https://j2h4u.github.io/presentations/","icon":"▣"}
   ]
 }
