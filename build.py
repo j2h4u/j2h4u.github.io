@@ -46,8 +46,8 @@ def build():
         label = escape(link["label"])
         address = escape(link.get("displayUrl", parsed.netloc + parsed.path.rstrip("/")))
         icon = brand_icons.get(link["icon"], escape(link["icon"]))
-        filename = f"qr/{identifier}.svg"
-        qr(url, filename, 8)
+        filename = f"qr/{identifier}-thumb.svg"
+        qr(url, filename, 8, light=(255, 255, 255, 0.70))
         full_filename = f"qr/{identifier}-full.svg"
         qr(url, full_filename, 8, light=(255, 255, 255, 0.86))
         cards.append(f"""<li class="card">
