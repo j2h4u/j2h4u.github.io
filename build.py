@@ -1,5 +1,6 @@
 import json
 import re
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from shutil import copyfile
@@ -60,6 +61,9 @@ def build():
     qr(config["siteUrl"], "slide-qr.svg", 24)
     template = (root / "index.template.html").read_text(encoding="utf-8")
     page = template.replace("{{title}}", escape(config["title"])).replace("{{cards}}", "\n".join(cards))
+    theme = root / "theme.css"
+    version = sha256(theme.read_bytes()).hexdigest()[:12]
+    page = page.replace('href="theme.css"', f'href="theme.css?v={version}"')
     (out / "index.html").write_text(page, encoding="utf-8")
     copyfile(root / "theme.css", out / "theme.css")
 
