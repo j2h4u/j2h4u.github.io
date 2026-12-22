@@ -23,9 +23,9 @@ def https_url(value):
     return parsed
 
 
-def qr(url, filename, scale):
+def qr(url, filename, scale, light="#ffffff"):
     segno.make(url, error="m", micro=False).save(
-        out / filename, scale=scale, border=4, dark="#111111", light="#ffffff"
+        out / filename, scale=scale, border=4, dark="#111111", light=light
     )
 
 
@@ -48,14 +48,16 @@ def build():
         icon = brand_icons.get(link["icon"], escape(link["icon"]))
         filename = f"qr/{identifier}.svg"
         qr(url, filename, 8)
+        full_filename = f"qr/{identifier}-full.svg"
+        qr(url, full_filename, 8, light=(255, 255, 255, 0.96))
         cards.append(f"""<li class="card">
   <a class="destination" href="{escape(url)}">
     <span class="icon" aria-hidden="true">{icon}</span>
     <span><strong>{label}</strong><small>{address}</small></span>
   </a>
-  <details>
+  <details name="public-link-qr">
     <summary aria-label="QR code for {label}"><img src="{filename}" alt="" width="30" height="30"></summary>
-    <img class="qr-full" src="{filename}" alt="QR code for {label}">
+    <img class="qr-full" src="{full_filename}" alt="QR code for {label}">
   </details>
 </li>""")
     qr(config["siteUrl"], "slide-qr.svg", 24)
