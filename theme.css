@@ -124,8 +124,9 @@ main {
   height: 3px;
   border-radius: 50%;
   background: currentColor;
+  opacity: 0.5;
 }
-.theme-picker svg { width: 16px; height: 16px; opacity: var(--theme-icon-opacity, 0.45); }
+.theme-picker svg { width: 16px; height: 16px; opacity: var(--theme-icon-opacity, 0.25); }
 .theme-picker button:hover svg,
 .theme-picker button:focus-visible svg { opacity: 1; }
 
