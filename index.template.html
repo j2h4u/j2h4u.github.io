@@ -60,5 +60,25 @@
     nameButton.textContent = russian ? "Максим Бращенко" : englishName;
     fitName();
   });
+  if (new URLSearchParams(location.search).has("icon-opacity")) {
+    const preview = document.createElement("label");
+    preview.className = "opacity-preview";
+    const caption = document.createElement("span");
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "100";
+    slider.setAttribute("aria-label", "Theme icon opacity");
+    const svg = document.querySelector('.theme-picker button:not([aria-pressed="true"]) svg');
+    slider.value = String(Math.round(parseFloat(getComputedStyle(svg).opacity) * 100));
+    function previewOpacity() {
+      caption.textContent = `Icon opacity: ${slider.value}%`;
+      document.documentElement.style.setProperty("--theme-icon-opacity", String(Number(slider.value) / 100));
+    }
+    slider.addEventListener("input", previewOpacity);
+    preview.append(caption, slider);
+    document.body.append(preview);
+    previewOpacity();
+  }
 </script>
 </html>
