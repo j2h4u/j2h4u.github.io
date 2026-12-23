@@ -125,6 +125,23 @@ main {
   border-radius: 50%;
   background: currentColor;
 }
-.theme-picker svg { width: 16px; height: 16px; opacity: 0.76; }
+.theme-picker svg { width: 16px; height: 16px; opacity: var(--theme-icon-opacity, 0.45); }
 .theme-picker button:hover svg,
 .theme-picker button:focus-visible svg { opacity: 1; }
+
+.opacity-preview {
+  position: fixed;
+  z-index: 3;
+  inset-inline-start: 50%;
+  inset-block-end: calc(3.8rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.3rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+}
