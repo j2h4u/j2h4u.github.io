@@ -38,10 +38,23 @@
 
   const nameButton = document.querySelector(".name-toggle");
   const englishName = nameButton.textContent;
+  const heading = nameButton.closest("h1");
+  function fitName() {
+    nameButton.style.removeProperty("font-size");
+    const available = heading.clientWidth;
+    const natural = nameButton.getBoundingClientRect().width;
+    if (available > 0 && natural > available) {
+      const size = parseFloat(getComputedStyle(nameButton).fontSize);
+      nameButton.style.fontSize = `${size * (available - 1) / natural}px`;
+    }
+  }
+  new ResizeObserver(fitName).observe(heading);
+  document.fonts.ready.then(fitName);
   nameButton.addEventListener("click", () => {
     const russian = nameButton.lang === "en";
     nameButton.lang = russian ? "ru" : "en";
     nameButton.textContent = russian ? "Максим Бращенко" : englishName;
+    fitName();
   });
 </script>
 </html>
