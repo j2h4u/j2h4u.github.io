@@ -41,11 +41,15 @@
   const heading = nameButton.closest("h1");
   function fitName() {
     nameButton.style.removeProperty("font-size");
+    nameButton.style.removeProperty("letter-spacing");
     const available = heading.clientWidth;
     const natural = nameButton.getBoundingClientRect().width;
     if (available > 0 && natural > available) {
       const size = parseFloat(getComputedStyle(nameButton).fontSize);
-      nameButton.style.fontSize = `${size * (available - 1) / natural}px`;
+      const tracking = parseFloat(getComputedStyle(nameButton).letterSpacing) || 0;
+      const scale = (available - 1) / natural;
+      nameButton.style.fontSize = `${size * scale}px`;
+      nameButton.style.letterSpacing = `${tracking * scale}px`;
     }
   }
   new ResizeObserver(fitName).observe(heading);
