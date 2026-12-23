@@ -80,7 +80,7 @@ details[open] .qr-full {
   :root:not([data-theme="dark"]) summary img { filter: brightness(0); }
 }
 main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
-.name-toggle { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
+.name-toggle { white-space: nowrap; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
 .theme-picker {
   position: fixed;
   z-index: 3;
@@ -100,8 +100,8 @@ main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 .theme-picker button {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -110,4 +110,4 @@ main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 .theme-picker button:hover,
 .theme-picker button[aria-pressed="true"] { background: var(--badge); color: var(--accent); }
-.theme-picker svg { width: 20px; height: 20px; }
+.theme-picker svg { width: 16px; height: 16px; }
