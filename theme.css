@@ -79,7 +79,13 @@ details[open] .qr-full {
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) summary img { filter: brightness(0); }
 }
-main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+main {
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+.name-toggle, .card { pointer-events: auto; }
 .name-toggle { white-space: nowrap; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
 .theme-picker {
   position: fixed;
@@ -119,4 +125,6 @@ main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   border-radius: 50%;
   background: currentColor;
 }
-.theme-picker svg { width: 16px; height: 16px; }
+.theme-picker svg { width: 16px; height: 16px; opacity: 0.76; }
+.theme-picker button:hover svg,
+.theme-picker button:focus-visible svg { opacity: 1; }
