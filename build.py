@@ -57,7 +57,11 @@ def build():
   </a>
   <details name="public-link-qr">
     <summary aria-label="QR code for {label}"><img src="{filename}" alt="" width="33" height="33"></summary>
-    <img class="qr-full" src="{full_filename}" alt="QR code for {label}">
+    <div class="qr-face">
+      <strong>{label}</strong>
+      <img class="qr-full" src="{full_filename}" alt="QR code for {label}">
+      <small>{escape(parsed.netloc + parsed.path.rstrip("/"))}</small>
+    </div>
   </details>
 </li>"""
         if link.get("extendedOnly", False):
