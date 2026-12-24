@@ -164,12 +164,18 @@ main {
 .qr-face small { color: inherit; font-size: 0.75rem; }
 details[open] .qr-face .qr-full { object-fit: contain; min-height: 0; }
 @media (max-width: 600px) {
-  body { min-height: 100svh; display: flex; flex-direction: column; }
+  body {
+    box-sizing: border-box;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-block-end: calc(3.5rem + env(safe-area-inset-bottom));
+  }
   main {
     box-sizing: border-box;
     width: 100%;
     max-width: calc(var(--page-width) + 2rem);
     margin-block: auto;
-    padding-block: calc(3rem + env(safe-area-inset-bottom));
+    padding-block: 1rem;
   }
 }
