@@ -1,5 +1,7 @@
 import json
 import re
+import struct
+import zlib
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -27,6 +29,27 @@ def qr(url, filename, scale, light="#ffffff", dark="#111111"):
     segno.make(url, error="m", micro=False).save(
         out / filename, scale=scale, border=4, dark=dark, light=light
     )
+
+
+def write_app_icon(size):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    # A contact-card glyph on a dark square, with room for launcher cropping.
+    rows = bytearray()
+    for y in range(size):
+        rows.append(0)
+        for x in range(size):
+            u, v = x / size, y / size
+            card = 0.23 <= u < 0.77 and 0.31 <= v < 0.69
+            avatar = (u - 0.39) ** 2 + (v - 0.5) ** 2 < 0.065 ** 2
+            lines = 0.51 <= u < 0.68 and (0.44 <= v < 0.48 or 0.53 <= v < 0.57)
+            color = (20, 23, 36) if not card or avatar or lines else (181, 202, 255)
+            rows.extend(color)
+    header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+    png += chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+    (out / f"app-icon-{size}.png").write_bytes(png)
 
 
 def build():
@@ -75,6 +98,9 @@ def build():
     page = page.replace('href="theme.css"', f'href="theme.css?v={version}"')
     (out / "index.html").write_text(page, encoding="utf-8")
     copyfile(root / "theme.css", out / "theme.css")
+    copyfile(root / "manifest.webmanifest", out / "manifest.webmanifest")
+    for size in (192, 512):
+        write_app_icon(size)
 
 
 if __name__ == "__main__":
