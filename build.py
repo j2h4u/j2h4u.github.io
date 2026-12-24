@@ -50,7 +50,7 @@ def build():
         qr(url, filename, 8, light=None, dark=(255, 255, 255, 0.70))
         full_filename = f"qr/{identifier}-full.svg"
         qr(url, full_filename, 8, light=(255, 255, 255, 0.86))
-        cards.append(f"""<li class="card">
+        card = f"""<li class="card">
   <a class="destination" href="{escape(url)}">
     <span class="icon" aria-hidden="true">{icon}</span>
     <span><strong>{label}</strong><small>{address}</small></span>
@@ -59,7 +59,10 @@ def build():
     <summary aria-label="QR code for {label}"><img src="{filename}" alt="" width="33" height="33"></summary>
     <img class="qr-full" src="{full_filename}" alt="QR code for {label}">
   </details>
-</li>""")
+</li>"""
+        if link.get("extendedOnly", False):
+            card = f"<template data-extended>{card}</template>"
+        cards.append(card)
     qr(config["siteUrl"], "slide-qr.svg", 24)
     template = (root / "index.template.html").read_text(encoding="utf-8")
     page = template.replace("{{title}}", escape(config["title"])).replace("{{cards}}", "\n".join(cards))
