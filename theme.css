@@ -179,3 +179,23 @@ details[open] .qr-face .qr-full { object-fit: contain; min-height: 0; }
     padding-block: 1rem;
   }
 }
+
+/* Give the disclosure the row, with the link content above its tap area. */
+.card:not(:has(details[open])) summary::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+}
+.card:not(:has(details[open])) summary { position: static; }
+.card:not(:has(details[open])) summary::after { inset-inline-start: 0; }
+.card:not(:has(details[open])) summary img {
+  inset-inline-start: auto;
+  width: var(--card-row);
+}
+.destination { pointer-events: none; }
+.destination > .icon,
+.destination strong,
+.destination small { position: relative; z-index: 1; pointer-events: auto; }
+.destination strong { width: fit-content; }
+.destination small { width: fit-content; max-width: 100%; }
