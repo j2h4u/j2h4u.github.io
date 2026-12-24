@@ -22,6 +22,12 @@
       "icon": "in"
     },
     {
+      "id": "resume",
+      "label": "Resume",
+      "url": "https://j2h4u.github.io/resume/",
+      "icon": "▤"
+    },
+    {
       "id": "telegram",
       "label": "Vibecoding is so last year",
       "url": "https://t.me/vlbecode",
