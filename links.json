@@ -3,6 +3,13 @@
   "siteUrl": "https://j2h4u.github.io/",
   "links": [
     {
+      "id": "telegram-dm",
+      "label": "Telegram DM",
+      "url": "https://t.me/j2h4u",
+      "icon": "telegram",
+      "extendedOnly": true
+    },
+    {
       "id": "github",
       "label": "GitHub",
       "url": "https://github.com/j2h4u",
@@ -19,13 +26,6 @@
       "label": "Vibecoding is so last year",
       "url": "https://t.me/vlbecode",
       "icon": "telegram"
-    },
-    {
-      "id": "telegram-dm",
-      "label": "Telegram DM",
-      "url": "https://t.me/j2h4u",
-      "icon": "telegram",
-      "extendedOnly": true
     },
     {
       "id": "presentations",
