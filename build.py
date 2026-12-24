@@ -102,6 +102,17 @@ def build():
     for size in (192, 512):
         write_app_icon(size)
 
+    worker = (root / "offline-worker.js").read_text(encoding="utf-8")
+    assets = ["/?extended", f"/theme.css?v={version}", "/manifest.webmanifest",
+              "/app-icon-192.png", "/app-icon-512.png", "/slide-qr.svg"]
+    assets.extend("/" + p.relative_to(out).as_posix() for p in sorted((out / "qr").glob("*.svg")))
+    digest = sha256(worker.encode() + page.encode())
+    for asset in assets[1:]:
+        digest.update((out / asset.split("?")[0].lstrip("/")).read_bytes())
+    worker = worker.replace("/* OFFLINE_ASSETS */ []", json.dumps(assets))
+    worker = worker.replace("BUILD_VERSION", digest.hexdigest()[:16])
+    (out / "offline-worker.js").write_text(worker, encoding="utf-8")
+
 
 if __name__ == "__main__":
     build()
