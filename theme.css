@@ -152,10 +152,7 @@ main {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 72% minmax(0, 1fr);
-  align-items: center;
-  justify-items: center;
-  padding-inline: 0.55rem;
+  place-items: center;
   background: rgb(255 255 255 / 86%);
   color: #18213b;
   text-align: center;
@@ -163,8 +160,15 @@ main {
 }
 .qr-face strong { font-size: 0.875rem; }
 .qr-face small { color: inherit; font-size: 0.75rem; }
-details[open] .qr-face .qr-full { object-fit: contain; min-height: 0; }
-.qr-face > strong, .qr-face > small { line-height: 1.2; }
+details[open] .qr-face .qr-full { width: 84%; height: 84%; object-fit: contain; }
+.qr-face > strong, .qr-face > small {
+  position: absolute;
+  inset-inline: 0.5rem;
+  transform: translateY(-50%);
+  line-height: 1.1;
+}
+.qr-face > strong { top: 9%; }
+.qr-face > small { top: 91%; }
 @media (max-width: 600px) {
   body {
     box-sizing: border-box;
