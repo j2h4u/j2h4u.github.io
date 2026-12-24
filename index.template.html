@@ -12,6 +12,11 @@
 </script>
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/offline-worker.js").catch(console.error);
+  }
+</script>
 <main>
   <h1><button class="name-toggle" type="button" lang="en">{{title}}</button></h1>
   <ul class="cards">
