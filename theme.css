@@ -152,9 +152,10 @@ main {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) 72% minmax(0, 1fr);
+  align-items: center;
   justify-items: center;
-  padding: 0.55rem;
+  padding-inline: 0.55rem;
   background: rgb(255 255 255 / 86%);
   color: #18213b;
   text-align: center;
@@ -163,6 +164,7 @@ main {
 .qr-face strong { font-size: 0.875rem; }
 .qr-face small { color: inherit; font-size: 0.75rem; }
 details[open] .qr-face .qr-full { object-fit: contain; min-height: 0; }
+.qr-face > strong, .qr-face > small { line-height: 1.2; }
 @media (max-width: 600px) {
   body {
     box-sizing: border-box;
