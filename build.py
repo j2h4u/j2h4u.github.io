@@ -48,8 +48,8 @@ def build():
         icon = brand_icons.get(link["icon"], escape(link["icon"]))
         filename = f"qr/{identifier}-thumb-inverted.svg"
         qr(url, filename, 8, light=None, dark=(255, 255, 255, 0.70))
-        full_filename = f"qr/{identifier}-full.svg"
-        qr(url, full_filename, 8, light=(255, 255, 255, 0.86))
+        full_filename = f"qr/{identifier}-full-clear.svg"
+        qr(url, full_filename, 8, light=None)
         card = f"""<li class="card">
   <a class="destination" href="{escape(url)}">
     <span class="icon" aria-hidden="true">{icon}</span>
